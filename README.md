@@ -1,26 +1,41 @@
-# 🛡️ Python Stay-Awake Script
+# 🛡️ Python Stay-Awake Utility
 
-A lightweight, automated utility to prevent system sleep and status idling. This script simulates system activity to bypass "Modern Standby" and includes a customizable auto-shutdown feature.
+A customizable Python script designed to prevent system sleep and status idling. 
 
-## ✨ Features
-*   **Fully Customizable:** Easily adjust the shutdown time, the activity interval, and the specific key used.
-*   **Smart Shutdown:** Automatically stops execution at your designated hour (e.g., end of shift).
-*   **Invisible Interaction:** Uses virtual keys (like `F15`) to stay active without interrupting your typing or clicking.
-*   **Clean UI:** Provides real-time status updates in the terminal with timestamps.
+## 💡 The Problem
+Many corporate or managed computers have restricted power settings that do not allow users to set "Sleep Mode" to "Never." On these systems, the computer may force a sleep or lock state every 5 minutes of inactivity, disrupting long-running tasks or status indicators.
 
-## ⚙️ Configuration
-You can customize the script's behavior by changing the variables in the header section:
+## 🚀 The Solution
+This script uses the `pyautogui` library to programmatically simulate activity. By "pressing" an invisible key at regular intervals, it tricks the operating system into thinking a user is active, effectively bypassing restricted sleep timers.
 
+---
 
-| Variable | Description | Default |
-| :--- | :--- | :--- |
-| `SHIFT_END_HOUR` | **End Time:** The hour (0-23) the script stops. | `6` (6:00 AM) |
-| `INTERVAL_SECONDS` | **Frequency:** Seconds between each "stay-awake" action. | `240` (4 mins) |
-| `AWAKE_KEY` | **The Key:** The simulated keypress sent to Windows. | `'f15'` |
+## 🛠️ Setup Instructions (Quick Start)
 
-## 🚀 Getting Started
+### 1. Install Python
+Download and install Python from [python.org](https://www.python.org). 
+*   **Important:** Check the box **"Add Python to PATH"** during installation.
 
-### 1. Prerequisites
-Ensure you have Python installed, then install the required library:
+### 2. Install Requirements
+Open your **Terminal** (Command Prompt or PowerShell) and run:
 ```bash
 pip install pyautogui
+```
+
+### 3. Run the Script
+Save your code as **stay_awake.py** and run it from your terminal:
+```bash
+python stay_awake.py
+```
+Use code with caution.
+
+### ✨ Features & Customization
+You can easily modify the variables at the top of the script to fit your needs:
+*   SHIFT_END_HOUR: Automatically stops the script at a specific hour (e.g., 6 for 6:00 AM) so your PC can finally sleep when you're done.
+*   INTERVAL_SECONDS: Set the frequency of activity. To beat a 5-minute sleep timer, the default 240 seconds (4 minutes) is recommended.
+*   AWAKE_KEY: Defaults to 'f15', a "ghost" key that prevents sleep without typing actual characters into your work.
+
+### ⚠️ Important Considerations
+Admin Rights: If your system still sleeps, try Running your Terminal as Administrator.
+Manual Exit: Press Ctrl + C in the terminal at any time to stop the script.
+Created to regain control over restricted system power settings.
